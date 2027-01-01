@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noktiva Gazetesi</title>
+<meta name="robots" content="noindex"><meta name="description" content="Noktiva Gazetesi: günün haberleri, kaynağıyla.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#f4efe3;--m:#161310;--q:#8c1d18}
+html,body{overflow-x:hidden}
+body{background:#35302a;color:var(--m);font-family:"Source Serif 4",Georgia,serif;perspective:2400px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.kagit{background:var(--k) radial-gradient(#0000000a 1px,transparent 1.2px) 0 0/3px 3px}
+#gz{max-width:1180px;margin:0 auto;min-height:100vh;padding:0 clamp(14px,3vw,38px) 70px;box-shadow:0 0 60px #000a;transform-origin:50% 30vh;transition:transform .75s cubic-bezier(.6,0,.2,1),filter .75s,opacity .75s}
+.geride #gz{transform:translateZ(-700px);filter:blur(4px) brightness(.55)}
+.ust{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid}
+.ad{font:900 clamp(56px,11.5vw,140px)/1.05 "Playfair Display",serif;text-align:center;letter-spacing:-.015em;padding-top:6px}
+.alti{text-align:center;font-style:italic;font-size:14px;padding-bottom:8px}
+nav{position:sticky;top:0;z-index:5;border-top:3px solid;border-bottom:1px solid;display:flex;justify-content:safe center;gap:clamp(14px,2.6vw,30px);overflow-x:auto;padding:9px 2px;background:var(--k);white-space:nowrap;scrollbar-width:none}
+nav button{font-weight:600;font-size:13px;letter-spacing:.12em;padding:0 0 2px;border-bottom:2px solid transparent}nav button.on{color:var(--q);border-color:var(--q)}
+.son{display:flex;border-bottom:4px double;overflow:hidden;font-size:15px;align-items:center}.son b{background:var(--q);color:#fff;font-size:12px;letter-spacing:.12em;padding:6px 12px;flex:none}.son div{overflow:hidden;flex:1;white-space:nowrap}.son span{display:inline-block;padding-left:100%;animation:kay 45s linear infinite}@keyframes kay{to{transform:translateX(-100%)}}
+.izgara{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);margin-top:18px}
+.sol,.orta,.sag{padding:0 18px}.sol{padding-left:0;border-right:1px solid #0005}.sag{padding-right:0;border-left:1px solid #0005}
+h2,h3,h1,h4{font-family:"Playfair Display",serif}
+.h{display:block;width:100%;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #0004}
+.h:hover h3,.h:hover h2{color:var(--q)}
+.kt{display:block;font-size:11.5px;font-weight:600;letter-spacing:.14em;color:var(--q);margin:8px 0 4px}
+.h h3{font-size:21px;line-height:1.18;font-weight:800}.h p{font-size:15.5px;line-height:1.45;margin-top:6px;text-align:justify;hyphens:auto}
+.man h2{font-size:clamp(32px,4.4vw,58px);font-weight:900;line-height:1.04;text-align:center;margin:4px 0 10px}.man p{font-size:19px;text-align:center}.man .kt{text-align:center}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+figure{position:relative;overflow:hidden;background:#999;aspect-ratio:3/2}figure img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) sepia(.14);transition:filter 1.2s,transform 6s}
+.h:hover img{filter:none;transform:scale(1.05)}
+.ya{font:800 13px/1 "Playfair Display";border-bottom:3px solid;padding-bottom:6px;margin-bottom:12px;letter-spacing:.14em}
+.ak button{width:100%;display:grid;grid-template-columns:48px 1fr;gap:8px;padding:9px 0;border-bottom:1px dotted #0007;font-size:15px;line-height:1.3}.ak b{color:var(--q);font-size:13px}
+.cok button{display:flex;gap:10px;padding:9px 0;border-bottom:1px dotted #0007;line-height:1.3}.cok i{font:italic 500 34px/1 "Playfair Display";color:var(--q)}
+/* açılış: gazete basılıyor */
+.bas .man h2 span{display:inline-block;animation:dus .45s cubic-bezier(.2,.9,.3,1) both}@keyframes dus{from{opacity:0;transform:scale(1.7);filter:blur(6px)}}
+.bas .h,.bas .ak,.bas .cok{animation:mur 1s both}@keyframes mur{from{opacity:0;filter:blur(5px);transform:translateY(14px)}}
+.bas figure:after{content:"";position:absolute;inset:0;background:var(--k);transform-origin:bottom;animation:ac 1.2s .25s cubic-bezier(.6,0,.2,1) both}@keyframes ac{to{transform:scaleY(0)}}
+/* sayfa çevirme */
+.yaprak{position:fixed;left:0;right:0;top:0;bottom:0;z-index:30;pointer-events:none;transform-origin:left center;animation:cevir 1.05s cubic-bezier(.55,.05,.25,1) forwards;overflow:hidden}
+.yaprak>div{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,38px);min-height:100%}
+.yaprak:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a,#0000 35%,#fff5 75%,#0006);animation:golge 1.05s forwards}
+@keyframes cevir{to{transform:rotateY(-108deg)}}@keyframes golge{0%{opacity:0}45%{opacity:1}100%{opacity:.6}}
+/* haber sayfası */
+#hb{position:fixed;inset:0;z-index:20;overflow-y:auto;display:none;padding:0 0 60px}
+#hb article{max-width:860px;margin:0 auto;min-height:100%;padding:0 clamp(16px,4vw,54px) 60px;box-shadow:0 30px 80px #000b;transform:translateZ(500px) translateY(40px);opacity:0;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .5s}
+#hb{perspective:2000px}#hb.ac article{transform:none;opacity:1}
+.hbas{position:sticky;top:0;background:var(--k);z-index:2;display:flex;justify-content:space-between;align-items:center;border-bottom:3px double;padding:10px 0}.hbas b{font:900 26px "Playfair Display"}.geri{font-weight:600;font-size:14px;border:1.5px solid;padding:5px 14px}
+.iler{position:absolute;left:0;bottom:-3px;height:3px;background:var(--q);width:0}
+h1{font-size:clamp(30px,5.2vw,54px);font-weight:900;line-height:1.08;margin:6px 0 12px}.spot{font-size:21px;line-height:1.45;font-style:italic;margin-bottom:14px}
+.kim{font-size:13px;border-top:1px solid;border-bottom:1px solid;padding:7px 0;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px}
+#hb figure img{filter:grayscale(1) sepia(.2)}#hb.renk figure img{filter:none}
+figcaption{font-size:12.5px;font-style:italic;padding:6px 0 18px;border-bottom:1px solid #0004;margin-bottom:18px}
+.metin p{font-size:19px;line-height:1.7;margin-bottom:16px}.metin p:first-child:first-letter{float:left;font:900 68px/.85 "Playfair Display";padding:6px 10px 0 0}
+.galeri{margin:26px 0 8px}.galeri h4{font:600 11px "Source Serif 4",serif;letter-spacing:.18em;border-top:3px double;padding:8px 0}
+.kareler{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.kareler button{overflow:hidden;aspect-ratio:3/2}.kareler img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}.kareler button:hover img{transform:scale(1.06)}
+#bk{position:fixed;inset:0;z-index:50;background:#0d0b09f5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f4efe3;padding:14px}#bk.ac{display:flex}#bk img{max-width:100%;max-height:78vh;animation:buyu .55s cubic-bezier(.2,.9,.2,1)}@keyframes buyu{from{opacity:0;transform:scale(.82);filter:grayscale(1) blur(6px)}}
+#bk nav{position:static;background:none;border:0;gap:12px}#bk nav button{border:1px solid #f4efe388;border-radius:30px;padding:7px 18px;letter-spacing:0;font-size:14px}
+.bitti{text-align:center;color:var(--q);letter-spacing:.6em;font-size:11px;margin:8px 0 44px}
+.ilgili{max-width:520px;margin:0 auto;border-top:1px solid #0004;padding-top:12px;color:#5d564c}
+.ilgili h4{font:600 11px "Source Serif 4",serif;letter-spacing:.18em;margin-bottom:2px}
+.ilgili button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border-bottom:1px dotted #0004;font-size:14px;line-height:1.35}.ilgili button:last-child{border:0}.ilgili button:hover{color:var(--q)}
+.ilgili img{width:56px;height:40px;object-fit:cover;flex:none;filter:grayscale(1) sepia(.2);opacity:.8}
+.uc{position:fixed;z-index:40;object-fit:cover;pointer-events:none;transition:all .75s cubic-bezier(.6,0,.2,1);filter:grayscale(1) sepia(.2)}
+@media(max-width:860px){.izgara{display:flex;flex-direction:column}.orta{order:-1}.sol,.orta,.sag{padding:0;border:0}.iki{grid-template-columns:1fr}nav{justify-content:flex-start}.ust span:nth-child(2){display:none}}
+.kaynagagit{display:inline-block;border:1.5px solid;padding:10px 18px;font-weight:600;margin:4px 0 20px;color:inherit;text-decoration:none}.kaynagagit:hover{color:var(--q)}
+.bos{padding:60px 0;text-align:center;font-style:italic}.dip{border-top:3px double;margin-top:24px;padding-top:10px;font-size:13px;text-align:center}
+.ars{position:absolute;left:8px;top:8px;background:#000c;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 8px}.uyari{border-left:4px solid var(--q);padding:6px 12px;margin-bottom:16px;font-style:italic}
+</style></head><body>
+<div id="gz" class="kagit"></div><div id="hb"></div>
+<script src="site.js"></script></body></html>
