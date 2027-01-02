@@ -5,7 +5,7 @@ return [
     'kaynak_gorseli' => false,
     'ozet_uzunlugu' => 220,
     'model' => 'gemini-3.5-flash-lite',
-    'tur_basina' => 5,     // her turda en çok bu kadar haber yazılır (ücretsiz sınır günde 500)
+    'tur_basina' => 1,     // her turda en çok bu kadar haber yazılır (5 dakikada bir tur: günde en çok ~288)
     'kaynaklar' => [
         ['ad' => 'TRT Haber', 'acik' => true, 'alanlar' => ['trthaber.com'], 'akislar' => [
             ['GÜNDEM', 'https://www.trthaber.com/gundem_articles.rss'],
